@@ -1,0 +1,11 @@
+name: prueba
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  hola:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hola
+        run: echo "ACTIONS FUNCIONA $(date)"
