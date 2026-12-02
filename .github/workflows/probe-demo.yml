@@ -1,0 +1,22 @@
+name: probe-demo
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe
+        run: |
+          echo "== health-meta publico desde la red de GitHub:"
+          curl -sS --max-time 30 -o /tmp/hm.txt -w "code=%{http_code} ip=%{remote_ip}\n" 'https://login-demo.apps.icarosoft.com/health-meta.json?v=1' || echo "curl fallo"
+          head -c 500 /tmp/hm.txt; echo
+          echo "== /health:"
+          curl -sS --max-time 30 -o /tmp/h.txt -w "code=%{http_code}\n" 'https://login-demo.apps.icarosoft.com/health' || echo "curl fallo"
+          head -c 400 /tmp/h.txt; echo
+          echo "== version.json:"
+          curl -sS --max-time 30 -o /tmp/v.txt -w "code=%{http_code}\n" 'https://login-demo.apps.icarosoft.com/version.json' || echo "curl fallo"
+          head -c 400 /tmp/v.txt; echo
+          echo "== dns:"
+          getent hosts login-demo.apps.icarosoft.com
+          echo "== puerto captain:"
+          curl -sS --max-time 20 -o /dev/null -w "captain code=%{http_code}\n" 'https://captain.apps.icarolife.ai/' || echo "captain fallo"
